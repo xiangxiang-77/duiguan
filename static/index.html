@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>对观 — 把争论摊开</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">AI × 知识与探索</p>
+      <h1>对观</h1>
+      <p class="tagline">把知乎社区里互相打架的说法摊开，对照全网来源，而不是合成一句「都可以」。</p>
+    </div>
+    <div class="status" id="status">正在检查运行状态…</div>
+  </header>
+
+  <section class="search-panel">
+    <label for="query">输入一个具体问题，或先用演示样本走完一遍流程</label>
+    <div class="search-row">
+      <input id="query" type="text" placeholder="例如：软件工程本科毕业，先就业还是先考研？" />
+      <button id="run-demo" type="button">用演示样本</button>
+      <button id="run-live" type="button" class="primary">开始对照</button>
+    </div>
+    <p class="hint" id="hint">未配置知乎开放平台密钥时，也可完整体验内置演示问题。密钥只保存在服务器环境变量里。</p>
+    <p class="chip-label">演示问题（内置样本，不是知乎实时检索）</p>
+    <div class="chips" id="chips"></div>
+    <div id="hot-wrap" class="hidden">
+      <p class="chip-label">知乎热榜（实时检索，需已配置密钥）</p>
+      <div class="chips" id="hot-chips"></div>
+    </div>
+  </section>
+
+  <section id="result" class="result hidden">
+    <div class="brief">
+      <p class="mode" id="mode-note"></p>
+      <p class="query-echo" id="query-echo"></p>
+      <p class="stats-line" id="stats-line"></p>
+      <h2>对照简报</h2>
+      <p id="briefing"></p>
+      <h3>仍应继续追问</h3>
+      <ul id="questions"></ul>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="lower">
+      <div>
+        <h3>分歧点</h3>
+        <div id="tensions"></div>
+      </div>
+      <div>
+        <h3>建议阅读顺序</h3>
+        <ol id="path"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>这不是聊天框的套壳</h2>
+    <p>对观把检索到的回答和文章先分成几种立场，再标出证据来自社区还是站外。打开页面就会先看到一道演示问题的完整对照；也可以改选其他样本，走完：看立场、核对摘录、顺着阅读路径理解分歧。演示样本由项目编写，界面会标明「演示样本」，不会把它们说成知乎实时结果。</p>
+  </section>
+
+  <footer>
+    <p>队伍「收心」为知乎黑客松 S3 · 湾区共创季准备的作品原型。演示样本为原创说明文本，不代表知乎既有内容。</p>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
